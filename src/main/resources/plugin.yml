@@ -1,0 +1,23 @@
+name: CustomWorldGeneration
+version: '${project.version}'
+main: com.customworldgen.CustomWorldGenerationPlugin
+api-version: '1.21'
+load: STARTUP
+author: CustomWorldGeneration Team
+description: Winter custom world generator for Paper 1.21.11 with vanilla ores/dungeons/structures restored, bespoke trees, multi-style villages with POIs, 16 structures with loot tables, and TerraformGenerator integration.
+softdepend:
+  - TerraformGenerator
+  - Multiverse-Core
+
+commands:
+  cwg:
+    description: Manage CustomWorldGeneration settings, diagnostics, reload, and locate custom villages/structures.
+    usage: /cwg <reload|info|biome|weather|locate> [type]
+    permission: customworldgen.admin
+    aliases:
+      - customworldgen
+
+permissions:
+  customworldgen.admin:
+    description: Allows reloading config, inspecting status, and locating custom structures.
+    default: op

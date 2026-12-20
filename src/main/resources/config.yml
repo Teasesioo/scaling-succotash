@@ -1,0 +1,131 @@
+# CustomWorldGeneration v1.1.0 configuration for Paper 1.21.11
+# Reloadable via /cwg reload (terrain/vanilla pipeline changes affect newly generated chunks).
+
+integration:
+  terraform:
+    # REPLACE: CustomWorldGeneration is the primary ChunkGenerator (recommended, avoids conflicts).
+    # HYBRID_POPULATOR: Keep TerraformGenerator's base terrain and layer CWG trees, structures, villages & winter.
+    # AUTO: Automatically use REPLACE unless bukkit.yml explicitly assigns TerraformGenerator to a loaded world.
+    mode: REPLACE
+    warn-if-conflict: true
+  managed-worlds:
+    - world
+
+# IMPORTANT: Keep these true to preserve ALL vanilla ores (coal, iron, copper, gold, redstone, lapis,
+# diamond, emerald), spawner dungeons, mineshafts, strongholds, outposts, temples, shipwrecks,
+# ocean ruins, ancient cities, ruined portals, mansions, and vanilla /locate support!
+vanilla:
+  generate-decorations: true
+  generate-structures: true
+  generate-mobs: true
+
+features:
+  custom-terrain: true
+  custom-trees: true
+  custom-villages: true
+  custom-structures: true
+  abandoned-buildings: true
+  winter-atmosphere: true
+  winter-weather: true
+  rocky-coastlines: true
+  rivers-and-islands: true
+
+terrain:
+  sea-level: 62
+  base-height: 70
+  mountain-scale: 1.35
+  max-height: 248
+  continent-scale: 0.00085
+  ridge-scale: 0.0024
+  cliff-sharpness: 1.15
+  caves: true
+  snowline-height: 118
+  rock-slope-threshold: 3
+
+trees:
+  density-multiplier: 1.0
+  spruce-chance: 0.92
+  birch-chance: 0.85
+  sakura-chance: 0.72
+  autumn-chance: 0.68
+  organic-chance: 0.78
+  varieties:
+    tall-narrow-spruce: true
+    wide-low-spruce: true
+    gnarled-spruce: true
+    sparse-asymmetric-spruce: true
+    slender-mottled-spruce: true
+    detailed-birch: true
+    curved-branching-birch: true
+    broad-canopy-birch: true
+    sakura-compact: true
+    sakura-curved: true
+    sakura-tall-tiered: true
+    autumn-sweeping: true
+    decorative-organic: true
+    twin-trunk-organic: true
+  snow-on-leaves: true
+
+villages:
+  enabled: true
+  # Increased village frequency while keeping safe spacing so settlements never merge.
+  grid-size-chunks: 18
+  spawn-chance: 0.62
+  min-distance-blocks: 260
+  max-slope: 4
+  min-houses: 6
+  max-houses: 11
+  include-windmills: true
+  include-fields: true
+  include-lanterns: true
+  include-blacksmith: true
+  include-market: true
+  include-barn: true
+  # Spawn starter villagers with beds and workstations (POI) inside new villages.
+  spawn-villagers: true
+
+structures:
+  enabled: true
+  # Denser grid for richer world exploration without crowding.
+  grid-size-chunks: 10
+  spawn-chance: 0.42
+  min-distance-blocks: 120
+  weights:
+    stone-tower: 14
+    abandoned-watchtower: 12
+    abandoned-house: 15
+    forest-cabin: 16
+    small-hut: 16
+    hunting-lodge: 14
+    watchpost: 13
+    old-windmill: 8
+    ruined-castle: 7
+    coastal-ruin: 10
+    small-ruins: 16
+    abandoned-camp: 16
+    abandoned-mining-camp: 14
+    underground-chamber: 12
+    secret-stash: 10
+    unusual-monolith: 9
+    forest-stone-shrine: 11
+    abandoned-settlement: 6
+
+abandoned:
+  enabled: true
+  frequency-multiplier: 1.0
+
+loot:
+  enabled: true
+  min-rolls: 3
+  max-rolls: 8
+  rare-chance-multiplier: 1.0
+  max-valuable-items: 1
+
+winter:
+  snow-instead-of-rain: true
+  snow-layers-enabled: true
+  variable-snow-depth: true
+  freeze-surface-water: true
+  snow-weather-bias: 0.65
+  weather-check-seconds: 30
+  snow-on-structures: true
